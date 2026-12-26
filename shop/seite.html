@@ -49,7 +49,9 @@ label{cursor:pointer}
 .fenster{position:relative;z-index:2;background:#000}
 .fenster{aspect-ratio:2/1;overflow:hidden}
 .fenster div{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+.fenster video{display:none}
 .fenster img,.fenster video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#z1:checked~.fenster .b-z1 video,#z5:checked~.fenster .b-z5 video,#z4:checked~.fenster .b-z4 video,#z2:checked~.fenster .b-z2 video,#z3:checked~.fenster .b-z3 video{display:block}
 .foto{bottom:40px;left:50%}
 #z1:checked~.fenster .b-z1,#z5:checked~.fenster .b-z5,#z8:checked~.fenster .b-z8,#z7:checked~.fenster .b-z7,#z4:checked~.fenster .b-z4,#z2:checked~.fenster .b-z2,#z3:checked~.fenster .b-z3{opacity:1;visibility:visible;transition:opacity .6s}
 #z1:checked~.reiter [for=z1],#z5:checked~.reiter [for=z5],#z8:checked~.reiter [for=z8],#z7:checked~.reiter [for=z7],#z4:checked~.reiter [for=z4],#z2:checked~.reiter [for=z2],#z3:checked~.reiter [for=z3]{border-color:var(--gelb);color:#fff}
@@ -104,7 +106,7 @@ label{cursor:pointer}
  .reihe{grid-template-columns:minmax(0,1fr)}
 }
 @media(min-width:1700px){.szene .bild{aspect-ratio:2.2/1}.szene video{object-position:50% 72%}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.schnell,.fenster video{display:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.szene video,.fenster video{display:none!important}.eins .bild{background:url(https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/vorn.webp) 48% 72%/cover}.zwei .bild{background:url(https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/hinten.webp) 48% 72%/cover}}
 </style>
 
 <section class="szene eins" id="car">
@@ -120,13 +122,13 @@ label{cursor:pointer}
   <input class="schalter foto" type="radio" name="foto" id="z1" checked aria-label="Front"><input class="schalter foto" type="radio" name="foto" id="z5" aria-label="Rear"><input class="schalter foto" type="radio" name="foto" id="z8" aria-label="Cockpit"><input class="schalter foto" type="radio" name="foto" id="z7" aria-label="Seats"><input class="schalter foto" type="radio" name="foto" id="z4" aria-label="Glass roof"><input class="schalter foto" type="radio" name="foto" id="z2" aria-label="V8 engine"><input class="schalter foto" type="radio" name="foto" id="z3" aria-label="All open">
   <header><h2>Park it. Look closer.</h2><p>Real screenshots, taken in the game. Every door opens, the roof is glass and the cabin has two screens.</p></header>
   <div class="fenster">
-    <div class="b-z1" style="--x:40%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z1.webp" alt="Z63 parked on a wet street at night, front view"><video src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/regen_z1.mp4" muted loop playsinline autoplay aria-hidden="true"></video></div>
-    <div class="b-z5" style="--x:58%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z5.webp" alt="Z63 from behind on a wet street"><video src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/regen_z5.mp4" muted loop playsinline autoplay aria-hidden="true"></video></div>
+    <div class="b-z1" style="--x:40%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z1.webp" alt="Z63 parked on a wet street at night, front view"><video src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/regen_z1.mp4" loading="lazy" muted loop playsinline autoplay aria-hidden="true"></video></div>
+    <div class="b-z5" style="--x:58%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z5.webp" alt="Z63 from behind on a wet street"><video src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/regen_z5.mp4" loading="lazy" muted loop playsinline autoplay aria-hidden="true"></video></div>
     <div class="b-z8" style="--x:27%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z8.webp" alt="Driver's view with steering wheel and screens"></div>
     <div class="b-z7" style="--x:13%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z7.webp" alt="Quilted front seats and rear bench"></div>
-    <div class="b-z4" style="--x:70%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z4.webp" alt="Side view with open door and glass roof"><video src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/regen_z4.mp4" muted loop playsinline autoplay aria-hidden="true"></video></div>
-    <div class="b-z2" style="--x:42%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z2.webp" alt="Open bonnet with the V8 engine"><video src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/regen_z2.mp4" muted loop playsinline autoplay aria-hidden="true"></video></div>
-    <div class="b-z3" style="--x:53%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z3.webp" alt="Doors, bonnet and boot open"><video src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/regen_z3.mp4" muted loop playsinline autoplay aria-hidden="true"></video></div>
+    <div class="b-z4" style="--x:70%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z4.webp" alt="Side view with open door and glass roof"><video src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/regen_z4.mp4" loading="lazy" muted loop playsinline autoplay aria-hidden="true"></video></div>
+    <div class="b-z2" style="--x:42%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z2.webp" alt="Open bonnet with the V8 engine"><video src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/regen_z2.mp4" loading="lazy" muted loop playsinline autoplay aria-hidden="true"></video></div>
+    <div class="b-z3" style="--x:53%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z3.webp" alt="Doors, bonnet and boot open"><video src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/regen_z3.mp4" loading="lazy" muted loop playsinline autoplay aria-hidden="true"></video></div>
   </div>
   <div class="reiter"><label for="z1">Front</label><label for="z5">Rear</label><label for="z8">Cockpit</label><label for="z7">Seats</label><label for="z4">Glass roof</label><label for="z2">V8 engine</label><label for="z3">All open</label></div>
 </section>
