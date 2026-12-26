@@ -9,15 +9,22 @@ h1,h2,h3,.zahl{margin:0;font-weight:800;font-stretch:50%;line-height:.86;letter-
 h2{font-size:clamp(56px,8.6vw,146px)}
 p{margin:0;max-width:46ch}
 a{color:inherit}
-video,img,canvas{display:block}
-button{font:inherit;color:inherit}
+video,img{display:block}
+label{cursor:pointer}
 :focus-visible{outline:3px solid #fff;outline-offset:3px}
 
 
 /* Filmszenen */
 .szene{position:relative;overflow:hidden;background:#000}
 .szene .bild{width:100%;aspect-ratio:16/9;overflow:hidden}
-.szene video{width:100%;height:100%;object-fit:cover;transform-origin:var(--ox,48%) 55%;transform:scale(calc(1 + var(--gas,0)*.09))}
+.szene video{width:100%;height:100%;object-fit:cover;transform-origin:var(--ox,48%) 55%;}
+.szene .schnell{position:absolute;inset:0;opacity:0;transition:opacity .35s}
+.eins .bild{position:relative;transition:transform 1.6s cubic-bezier(.2,.7,.2,1);transform-origin:46% 60%}
+#gas:checked~.bild{transform:scale(1.09)}#gas:checked~.bild .schnell{opacity:1}
+#gas:checked~.bild video{animation:wackel .22s linear infinite}
+@keyframes wackel{0%,100%{transform:translate(0,0)}25%{transform:translate(1.5px,-1.2px)}50%{transform:translate(-1.3px,1px)}75%{transform:translate(.8px,1.4px)}}
+.schalter{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+#gas{right:20%;bottom:110px}
 .szene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#07080c99,#0000 16%),linear-gradient(#0000 58%,#07080cd9 94%,var(--nacht))}
 .ueber{position:absolute;z-index:2;inset:auto 0 0;padding:0 var(--rand) clamp(22px,3vw,44px);display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
 .titel h1{font-size:clamp(110px,18vw,310px);line-height:.74}
@@ -26,8 +33,10 @@ button{font:inherit;color:inherit}
 .tun{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
 .kauf{display:inline-flex;justify-content:space-between;align-items:center;gap:36px;background:var(--gelb);color:#000;text-decoration:none;font-weight:750;font-size:21px;line-height:1;padding:20px 26px;transition:background .15s}
 .kauf:hover{background:#fff}
-.gas{border:2px solid #fff;background:#07080c80;font-weight:650;font-size:18px;line-height:1;padding:15px 22px;cursor:pointer;position:relative;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
-.gas::before{content:"";position:absolute;inset:0;background:#e3122b;transform-origin:0 50%;transform:scaleX(var(--gas,0))}
+.gas{border:2px solid #fff;background:#07080c80;font-weight:650;font-size:18px;line-height:1;padding:15px 22px;cursor:pointer;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none}
+.gas::before{content:"";position:absolute;inset:0;background:#e3122b;transform-origin:0 50%;transform:scaleX(0);transition:transform .9s}
+#gas:checked~.ueber .gas::before{transform:none}.gas .an{display:none}#gas:checked~.ueber .an{display:inline}#gas:checked~.ueber .aus{display:none}
+#gas:focus-visible~.ueber .gas{outline:3px solid #fff;outline-offset:3px}
 .gas span{position:relative}
 
 /* Fahrbahnmarkierung verbindet die Szenen */
@@ -38,11 +47,16 @@ button{font:inherit;color:inherit}
 .glas header{padding:0 var(--rand) clamp(30px,4vw,56px) calc(var(--rand) + 62px);display:flex;justify-content:space-between;align-items:flex-end;gap:40px}
 .glas header p{font-size:20px;max-width:34ch}
 .fenster{position:relative;z-index:2;background:#000}
-.fenster canvas{width:100%;aspect-ratio:2/1;object-fit:cover}
+.fenster{aspect-ratio:2/1;overflow:hidden}
+.fenster div{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s,visibility 0s .6s}
+.fenster img,.fenster video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.foto{bottom:40px;left:50%}
+#z1:checked~.fenster .b-z1,#z5:checked~.fenster .b-z5,#z8:checked~.fenster .b-z8,#z7:checked~.fenster .b-z7,#z4:checked~.fenster .b-z4,#z2:checked~.fenster .b-z2,#z3:checked~.fenster .b-z3{opacity:1;visibility:visible;transition:opacity .6s}
+#z1:checked~.reiter [for=z1],#z5:checked~.reiter [for=z5],#z8:checked~.reiter [for=z8],#z7:checked~.reiter [for=z7],#z4:checked~.reiter [for=z4],#z2:checked~.reiter [for=z2],#z3:checked~.reiter [for=z3]{border-color:var(--gelb);color:#fff}
+#z1:focus-visible~.reiter [for=z1],#z5:focus-visible~.reiter [for=z5],#z8:focus-visible~.reiter [for=z8],#z7:focus-visible~.reiter [for=z7],#z4:focus-visible~.reiter [for=z4],#z2:focus-visible~.reiter [for=z2],#z3:focus-visible~.reiter [for=z3]{outline:3px solid #fff;outline-offset:-3px}
 .reiter{position:relative;z-index:2;display:flex;overflow-x:auto;scrollbar-width:none;background:var(--nacht)}
-.reiter button{flex:1 0 auto;border:0;border-top:6px solid #2a2e38;background:none;padding:18px 22px 20px;font-weight:650;font-size:19px;cursor:pointer;color:#c4cad6;text-align:left}
-.reiter button:hover{color:#fff}
-.reiter [aria-selected=true]{border-color:var(--gelb);color:#fff}
+.reiter label{flex:1 0 auto;border:0;border-top:6px solid #2a2e38;background:none;padding:18px 22px 20px;font-weight:650;font-size:19px;cursor:pointer;color:#c4cad6;text-align:left}
+.reiter label:hover{color:#fff}
 
 .verfolgung{margin-top:clamp(60px,8vw,130px)}
 .daten{margin:0;display:grid;grid-template-columns:repeat(4,auto);gap:clamp(24px,4vw,72px)}
@@ -82,32 +96,43 @@ button{font:inherit;color:inherit}
  .titel h1{font-size:44vw}.tun{align-items:stretch}.gas{text-align:center;padding:18px}
  .strasse::before{width:12px;border-width:0 4px;left:20px}
  .glas header{display:block;padding:0 20px 30px 50px}.glas header p{margin-top:18px}
- .fenster canvas{aspect-ratio:4/5;max-height:none}
+ .fenster{aspect-ratio:4/5}.fenster img,.fenster video{object-position:var(--x) 50%}
  .zwei .ueber{margin-top:-70px}.daten{grid-template-columns:repeat(2,minmax(0,1fr))}
  .kasse{grid-template-columns:minmax(0,1fr)}.kasse .preis{font-size:42vw}.kasse .kauf{display:flex}
  .weg li{grid-template-columns:minmax(0,1fr);gap:4px}
  .omni img{aspect-ratio:1/1;object-position:26% 50%}.omni::after{display:none}.omni .seite{position:static;width:auto;padding:30px 20px 50px}.omni h2{font-size:30vw}.omni .zahl{font-size:38px}.omni .kauf{width:100%}
  .reihe{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-width:1700px){.szene .bild{aspect-ratio:2.2/1}.szene video{object-position:50% 72%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.schnell,.fenster video{display:none!important}}
 </style>
 
 <section class="szene eins" id="car">
-  <div class="bild"><video id="v1" src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@9fa47495dd8e259f1a97d1eaa486260720ba4bd0/shop/vorn.mp4" poster="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@9fa47495dd8e259f1a97d1eaa486260720ba4bd0/shop/vorn.webp" muted loop playsinline autoplay preload="auto" aria-label="The blue Z63 driving towards you through a rainy city at night"></video></div>
+  <input class="schalter" type="checkbox" id="gas" aria-label="Floor it">
+  <div class="bild"><video id="v1" src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/vorn.mp4" poster="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/vorn.webp" muted loop playsinline autoplay preload="auto" aria-label="The blue Z63 driving towards you through a rainy city at night"></video><video class="schnell" src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/vorn_gas.mp4" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video></div>
   <div class="ueber">
     <div class="titel"><h1><small>Benefactor</small>Z63</h1><p>V8 biturbo coupe with four seats for your FiveM server.</p></div>
-    <div class="tun"><button class="gas" id="gas" type="button"><span>Hold to floor it</span></button><a class="kauf" href="https://revo-cars.tebex.store/package/7907888" target="_top"><span>Buy the Z63</span><span>€29.99</span></a></div>
+    <div class="tun"><label class="gas" for="gas"><span class="aus">Floor it</span><span class="an">Ease off</span></label><a class="kauf" href="https://revo-cars.tebex.store/package/7907888" target="_top"><span>Buy the Z63</span><span>€29.99</span></a></div>
   </div>
 </section>
 
 <section class="glas strasse">
+  <input class="schalter foto" type="radio" name="foto" id="z1" checked aria-label="Front"><input class="schalter foto" type="radio" name="foto" id="z5" aria-label="Rear"><input class="schalter foto" type="radio" name="foto" id="z8" aria-label="Cockpit"><input class="schalter foto" type="radio" name="foto" id="z7" aria-label="Seats"><input class="schalter foto" type="radio" name="foto" id="z4" aria-label="Glass roof"><input class="schalter foto" type="radio" name="foto" id="z2" aria-label="V8 engine"><input class="schalter foto" type="radio" name="foto" id="z3" aria-label="All open">
   <header><h2>Park it. Look closer.</h2><p>Real screenshots, taken in the game. Every door opens, the roof is glass and the cabin has two screens.</p></header>
-  <div class="fenster"><canvas id="scheibe" width="1600" height="800" role="img"></canvas></div>
-  <div class="reiter" id="reiter" role="tablist" aria-label="In-game photos"></div>
+  <div class="fenster">
+    <div class="b-z1" style="--x:40%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z1.webp" alt="Z63 parked on a wet street at night, front view"><video src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/regen_z1.mp4" muted loop playsinline autoplay aria-hidden="true"></video></div>
+    <div class="b-z5" style="--x:58%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z5.webp" alt="Z63 from behind on a wet street"><video src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/regen_z5.mp4" muted loop playsinline autoplay aria-hidden="true"></video></div>
+    <div class="b-z8" style="--x:27%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z8.webp" alt="Driver's view with steering wheel and screens"></div>
+    <div class="b-z7" style="--x:13%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z7.webp" alt="Quilted front seats and rear bench"></div>
+    <div class="b-z4" style="--x:70%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z4.webp" alt="Side view with open door and glass roof"><video src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/regen_z4.mp4" muted loop playsinline autoplay aria-hidden="true"></video></div>
+    <div class="b-z2" style="--x:42%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z2.webp" alt="Open bonnet with the V8 engine"><video src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/regen_z2.mp4" muted loop playsinline autoplay aria-hidden="true"></video></div>
+    <div class="b-z3" style="--x:53%"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/z3.webp" alt="Doors, bonnet and boot open"><video src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/regen_z3.mp4" muted loop playsinline autoplay aria-hidden="true"></video></div>
+  </div>
+  <div class="reiter"><label for="z1">Front</label><label for="z5">Rear</label><label for="z8">Cockpit</label><label for="z7">Seats</label><label for="z4">Glass roof</label><label for="z2">V8 engine</label><label for="z3">All open</label></div>
 </section>
 
 <section class="szene zwei verfolgung">
-  <div class="bild"><video id="v2" src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@9fa47495dd8e259f1a97d1eaa486260720ba4bd0/shop/hinten.mp4" poster="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@9fa47495dd8e259f1a97d1eaa486260720ba4bd0/shop/hinten.webp" muted loop playsinline preload="metadata" aria-label="The Z63 from behind, driving away through the rain"></video></div>
+  <div class="bild"><video id="v2" src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/hinten.mp4" poster="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/hinten.webp" muted loop playsinline autoplay preload="metadata" aria-label="The Z63 from behind, driving away through the rain"></video></div>
   <div class="ueber"><dl class="daten"><div><dt>Seats</dt><dd class="zahl">4</dd></div><div><dt>Doors</dt><dd class="zahl">2</dd></div><div><dt>Class</dt><dd class="zahl">Coupe</dd></div><div><dt>Spawn name</dt><dd class="zahl">rc_z63</dd></div></dl></div>
 </section>
 
@@ -116,72 +141,9 @@ button{font:inherit;color:inherit}
   <div><h2>On your server tonight</h2><ol class="weg"><li><b>Pay with Tebex</b>Sign in with your Cfx.re account at checkout.</li><li><b>Download the car</b>It shows up in your Cfx.re portal right after the purchase.</li><li><b>Start and spawn</b>Drop in the resource, start it and spawn rc_z63.</li></ol></div>
 </section>
 
-<section class="omni" id="omni"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@9fa47495dd8e259f1a97d1eaa486260720ba4bd0/shop/omni.webp" loading="lazy" alt="Black Benefactor Omni off-road truck on a wet street with open door and bonnet">
+<section class="omni" id="omni"><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/omni.webp" alt="Black Benefactor Omni off-road truck on a wet street with open door and bonnet">
   <div class="seite"><h2><small>Benefactor</small>Omni</h2><p>Off-road flatbed truck. You can walk and stand on the loading bed.</p>
   <dl class="daten"><div><dt>Seats</dt><dd class="zahl">2</dd></div><div><dt>Doors</dt><dd class="zahl">2</dd></div><div><dt>Spawn name</dt><dd class="zahl">rc_omni</dd></div></dl>
   <a class="kauf" href="https://revo-cars.tebex.store/package/7914052" target="_top"><span>Buy the Omni</span><span>€19.99</span></a></div></section>
 
-<section class="bald"><h2>Next on the road</h2><div class="reihe" id="reihe"></div></section>
-
-<script>
-{
-const $=i=>document.getElementById(i),ruhig=matchMedia('(prefers-reduced-motion:reduce)').matches,V=[$('v1'),$('v2')];
-/* Filme laufen nur, solange man sie sieht */
-if(ruhig){V[0].autoplay=false;V[0].pause()}
-const film=new IntersectionObserver(l=>l.forEach(e=>{if(!ruhig&&e.isIntersecting)e.target.play().catch(()=>{});else e.target.pause()}),{threshold:.05});
-V.forEach(v=>film.observe(v));
-
-/* Gas geben: Film wird schneller, Kamera rueckt nach */
-{let ziel=0,gas=0,laeuft=false;const s=document.querySelector('.eins'),wackel=V[0].parentNode;
-const takt=()=>{gas+=(ziel-gas)*(ziel?.035:.08);if(Math.abs(ziel-gas)<.004)gas=ziel;s.style.setProperty('--gas',gas.toFixed(3));V[0].playbackRate=1+gas*1.5;
- wackel.style.transform=gas>.3&&!ruhig?`translate(${(Math.random()-.5)*gas*5}px,${(Math.random()-.5)*gas*4}px)`:'';
- if(gas||ziel)requestAnimationFrame(takt);else laeuft=false};
-const an=()=>{ziel=1;if(!laeuft){laeuft=true;takt()}},aus=()=>ziel=0,k=$('gas');
-k.addEventListener('pointerdown',e=>{k.setPointerCapture(e.pointerId);an()});for(const t of['pointerup','pointercancel','blur'])k.addEventListener(t,aus);
-k.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();an()}});k.addEventListener('keyup',aus);k.addEventListener('contextmenu',e=>e.preventDefault());}
-
-/* Fotos hinter einer nassen Scheibe */
-const FOTOS=[['z1','Front','Z63 parked on a wet street at night, front view',1],['z5','Rear','Z63 from behind on a wet street',1],['z8','Cockpit',"Driver's view with steering wheel and screens",0],['z7','Seats','Quilted front seats and rear bench',0],['z4','Glass roof','Side view with open door and glass roof',1],['z2','V8 engine','Open bonnet with the V8 engine',1],['z3','All open','Doors, bonnet and boot open',1]];
-const C=$('scheibe'),gl=C.getContext('webgl',{alpha:false,antialias:false}),cache={};let sicht=false,start=0,wahl=-1,alt=null,jetzt=null,seit=0,U={},seitenv=0;
-if(gl){
- const FS=`precision highp float;varying vec2 u;uniform sampler2D a,b;uniform float t,m,ra,rb,as,z;uniform vec2 mitte;
- float h1(float n){return fract(sin(n*127.1)*43758.5453);}
- vec3 h3(vec2 p){vec3 q=fract(vec3(p.xyx)*vec3(.1031,.11369,.13787));q+=dot(q,q.yzx+19.19);return fract(vec3((q.x+q.y)*q.z,(q.x+q.z)*q.y,(q.y+q.z)*q.x));}
- float sz(float b,float t){return smoothstep(0.,b,t)*smoothstep(1.,b,t);}
- vec2 rinnen(vec2 p,float t){vec2 U0=p;p.y+=t*.62;vec2 g=vec2(9.,1.4)*1.6;vec2 id=floor(p*g);p.y+=h1(id.x);id=floor(p*g);vec3 n=h3(id+17.3);vec2 s=fract(p*g)-vec2(.5,0.);
-  float x=n.x-.5;float y=U0.y*18.;float w=sin(y+sin(y));x+=w*(.5-abs(x))*(n.z-.5);x*.7;float ti=fract(t*.8+n.z);y=(sz(.86,ti)-.5)*.88+.5;vec2 q=vec2(x*.7,y);
-  float d=length((s-q)*g.yx/g.y*vec2(.55,1.));float haupt=smoothstep(.075,.0,d*.55);float r=sqrt(smoothstep(1.,y,s.y));float cd=abs(s.x-x*.7);float spur=smoothstep(.20*r,.12*r*r,cd)*smoothstep(-.02,.02,s.y-y)*r*r;
-  return vec2(haupt,spur)*step(.38,n.y);}
- float ruhe(vec2 p,float t){p*=26.;vec2 id=floor(p);p=fract(p)-.5;vec3 n=h3(id+3.1);vec2 q=(n.xy-.5)*.6;float d=length(p-q);return smoothstep(.26,0.,d)*fract(n.z*10.)*sz(.04,fract(t*.35+n.z))*step(.62,n.y);}
- float hoehe(vec2 p,float t){vec2 r1=rinnen(p,t),r2=rinnen(p*1.75+3.7,t*1.1);return ruhe(p,t)*1.1+r1.x*1.4+r2.x*.9;}
- vec3 foto(sampler2D s,vec2 q){q=(q-.5)*z*vec2(min(1.,as/2.),min(1.,2./as))+mitte;return texture2D(s,q).rgb;}
- void main(){vec2 p=vec2(u.x*as,1.-u.y)*.9;float reg=mix(ra,rb,m);vec2 n=vec2(0.);float c=0.;
-  if(reg>.01){c=hoehe(p,t);vec2 e=vec2(.0016,0.);n=vec2(hoehe(p+e,t)-c,hoehe(p+e.yx,t)-c);n.y=-n.y;}
-  vec2 q=u+n*.16*reg;float f=smoothstep(m*1.25-.25,m*1.25,u.x*.8+.1);
-  vec3 A=foto(a,q),B=foto(b,q);vec3 x=m>=1.?B:mix(B,A,f);
-  float gl=clamp(dot(n,vec2(-.7,.9))*5.,0.,1.)*reg;x+=gl*vec3(.35,.42,.55);
-  gl_FragColor=vec4(x,1.);}`.replace('x*.7;float ti','float ti');
- const sh=(k,q)=>{const s=gl.createShader(k);gl.shaderSource(s,q);gl.compileShader(s);if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(s));return s},P=gl.createProgram();
- gl.attachShader(P,sh(gl.VERTEX_SHADER,'attribute vec2 p;varying vec2 u;void main(){u=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}'));gl.attachShader(P,sh(gl.FRAGMENT_SHADER,FS));gl.linkProgram(P);gl.useProgram(P);
- gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);const l=gl.getAttribLocation(P,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
- for(const n of['a','b','t','m','ra','rb','as','z','mitte'])U[n]=gl.getUniformLocation(P,n);gl.uniform1i(U.a,0);gl.uniform1i(U.b,1);
-}
-const hole=n=>cache[n]||(cache[n]=new Promise((ok,no)=>{const i=new Image;i.onload=()=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE2);gl.bindTexture(gl.TEXTURE_2D,t);for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,i);ok(t)};i.onerror=no;i.crossOrigin='anonymous';i.src='https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@9fa47495dd8e259f1a97d1eaa486260720ba4bd0/shop/'+n+'.webp'}));
-/* Bildmitte je Foto fuers Hochformat auf dem Handy */
-const MITTE={z1:.44,z5:.55,z8:.36,z7:.28,z4:.62,z2:.45,z3:.52};
-const groesse=()=>{const r=C.getBoundingClientRect(),w=Math.min(1600,Math.round(r.width*Math.min(devicePixelRatio,1.5))),h=Math.round(w*r.height/r.width);if(w&&(C.width!==w||C.height!==h)){C.width=w;C.height=h}};
-const malen=ms=>{if(!sicht||!jetzt)return;const m=ruhig?1:Math.min(1,(ms-seit)/900),as=C.width/C.height;gl.viewport(0,0,C.width,C.height);
- gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,(alt||jetzt).t);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,jetzt.t);
- const x=MITTE[jetzt.n],b=Math.min(1,as/2)/2;gl.uniform2f(U.mitte,as<1.6?Math.min(1-b,Math.max(b,x)):.5,.5);
- gl.uniform1f(U.t,ruhig?4:(ms-start)/1000%3600);gl.uniform1f(U.m,m*m*(3-2*m));gl.uniform1f(U.ra,(alt||jetzt).r);gl.uniform1f(U.rb,jetzt.r);gl.uniform1f(U.as,as);gl.uniform1f(U.z,ruhig?1:.90+.05*Math.cos((ms-start)/9000));
- gl.drawArrays(gl.TRIANGLES,0,3);if(!ruhig)requestAnimationFrame(malen)};
-const zeige=async i=>{if(i===wahl)return;wahl=i;const[n,,b,r]=FOTOS[i];C.setAttribute('aria-label',b);[...$('reiter').children].forEach((k,j)=>{k.setAttribute('aria-selected',j===i);k.tabIndex=j===i?0:-1});
- if(!gl){C.style.background=`center/cover url(https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@9fa47495dd8e259f1a97d1eaa486260720ba4bd0/shop/${n}.webp)`;return}
- const t=await hole(n);if(wahl!==i)return;alt=jetzt;jetzt={t,r,n};seit=performance.now();if(ruhig&&sicht)malen(seit)};
-FOTOS.forEach(([,n],i)=>{const k=document.createElement('button');k.type='button';k.role='tab';k.textContent=n;k.onclick=()=>zeige(i);k.onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){const j=(i+d+FOTOS.length)%FOTOS.length;zeige(j);$('reiter').children[j].focus()}};$('reiter').append(k)});
-if(gl)groesse();new ResizeObserver(()=>{if(gl){groesse();if(ruhig)malen(performance.now())}}).observe(C);
-new IntersectionObserver(([e])=>{const v=sicht;sicht=e.isIntersecting;if(sicht&&!v&&gl)(async()=>{if(wahl<0)await zeige(0);requestAnimationFrame(malen)})();else if(sicht&&wahl<0)zeige(0)},{rootMargin:'200px'}).observe(C);
-
-$('reihe').innerHTML=[['lvjmans','Pegassi LVJ'],['velocemans','Pegassi Veloce'],['nerocarbon','Truffade Nero Carbon']].map(([b,n])=>`<div><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@9fa47495dd8e259f1a97d1eaa486260720ba4bd0/shop/t_${b}.webp" loading="lazy" alt="Outline of the ${n} in the dark"><h3>${n}</h3><p>Coming soon</p></div>`).join('');
-}
-</script>
+<section class="bald"><h2>Next on the road</h2><div class="reihe"><div><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/t_lvjmans.webp" alt="Outline of the Pegassi LVJ in the dark"><h3>Pegassi LVJ</h3><p>Coming soon</p></div><div><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/t_velocemans.webp" alt="Outline of the Pegassi Veloce in the dark"><h3>Pegassi Veloce</h3><p>Coming soon</p></div><div><img src="https://cdn.jsdelivr.net/gh/Princeevil2k/rc-assets@7eca6b1fbba16a73cce0bf2ed011504227a1df7a/shop/t_nerocarbon.webp" alt="Outline of the Truffade Nero Carbon in the dark"><h3>Truffade Nero Carbon</h3><p>Coming soon</p></div></div></section>
