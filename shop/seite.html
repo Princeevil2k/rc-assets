@@ -1,7 +1,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@50..125,100..900&display=swap">
 <style>
-:root{color-scheme:dark;--nacht:#07080c;--gelb:#ffc21a;--rand:clamp(20px,4vw,64px)}
+:root{color-scheme:dark;--nacht:#000;--gelb:#ffc107;--rand:clamp(20px,4vw,64px)}
 *{box-sizing:border-box;min-width:0}
 html{overflow:hidden}
 body{margin:0;background:var(--nacht);color:#fff;font:450 18px/1.5 Saira,"Arial Narrow",Arial,sans-serif;font-stretch:88%;overflow-x:clip}
@@ -25,7 +25,7 @@ label{cursor:pointer}
 @keyframes wackel{0%,100%{transform:translate(0,0)}25%{transform:translate(1.5px,-1.2px)}50%{transform:translate(-1.3px,1px)}75%{transform:translate(.8px,1.4px)}}
 .schalter{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
 #gas{right:20%;bottom:110px}
-.szene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#07080c99,#0000 16%),linear-gradient(#0000 58%,#07080cd9 94%,var(--nacht))}
+.szene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#00000099,#0000 16%),linear-gradient(#0000 58%,#000000d9 94%,var(--nacht))}
 .ueber{position:absolute;z-index:2;inset:auto 0 0;padding:0 var(--rand) clamp(22px,3vw,44px);display:flex;align-items:flex-end;justify-content:space-between;gap:30px}
 .titel h1{font-size:clamp(110px,18vw,310px);line-height:.74}
 .titel h1 small{display:block;font-size:.17em;font-stretch:70%;font-weight:650;line-height:1.1;letter-spacing:0}
@@ -33,7 +33,7 @@ label{cursor:pointer}
 .tun{display:flex;flex-direction:column;align-items:flex-end;gap:14px}
 .kauf{display:inline-flex;justify-content:space-between;align-items:center;gap:36px;background:var(--gelb);color:#000;text-decoration:none;font-weight:750;font-size:21px;line-height:1;padding:20px 26px;transition:background .15s}
 .kauf:hover{background:#fff}
-.gas{border:2px solid #fff;background:#07080c80;font-weight:650;font-size:18px;line-height:1;padding:15px 22px;cursor:pointer;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none}
+.gas{border:2px solid #fff;background:#00000080;font-weight:650;font-size:18px;line-height:1;padding:15px 22px;cursor:pointer;position:relative;overflow:hidden;user-select:none;-webkit-user-select:none}
 .gas::before{content:"";position:absolute;inset:0;background:#e3122b;transform-origin:0 50%;transform:scaleX(0);transition:transform .9s}
 #gas:checked~.ueber .gas::before{transform:none}.gas .an{display:none}#gas:checked~.ueber .an{display:inline}#gas:checked~.ueber .aus{display:none}
 #gas:focus-visible~.ueber .gas{outline:3px solid #fff;outline-offset:3px}
@@ -74,7 +74,7 @@ label{cursor:pointer}
 
 .omni{position:relative;overflow:hidden}
 .omni img{width:100%;aspect-ratio:2/1;object-fit:cover;object-position:0 50%}
-.omni::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000 46%,#07080cd9 78%)}
+.omni::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0000 46%,#000000d9 78%)}
 .omni .seite{position:absolute;z-index:2;inset:0 var(--rand) 0 auto;width:min(28%,400px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:24px}
 .omni h2 small{display:block;font-size:.3em;font-stretch:70%;font-weight:650;line-height:1.15;letter-spacing:0}
 .omni h2{line-height:.8}
@@ -90,7 +90,7 @@ label{cursor:pointer}
 @media(max-width:820px){
   .szene .bild{aspect-ratio:auto;height:min(150vw,620px)}
  .szene.eins video{object-position:46% 50%}.szene.zwei video{object-position:44% 50%}
- .szene::after{background:linear-gradient(#07080c99,#0000 14%)}
+ .szene::after{background:linear-gradient(#00000099,#0000 14%)}
  .ueber{position:relative;margin-top:-118px;flex-direction:column;align-items:stretch;padding-bottom:36px}
  .szene .bild{-webkit-mask:linear-gradient(#000 70%,#0000);mask:linear-gradient(#000 70%,#0000)}
  .titel h1{font-size:44vw}.tun{align-items:stretch}.gas{text-align:center;padding:18px}
